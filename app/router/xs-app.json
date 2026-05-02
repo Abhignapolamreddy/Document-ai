@@ -1,0 +1,17 @@
+{
+  "welcomeFile": "/file/index.html",
+  "authenticationMethod": "none",
+  "routes": [
+    {
+      "source": "^/file/(.*)$",
+      "target": "$1",
+      "localDir": "file"
+    },
+    {
+      "source": "^/odata/(.*)$",
+      "target": "/odata/$1",
+      "destination": "srv-api",
+      "authenticationType": "none"
+    }
+  ]
+}

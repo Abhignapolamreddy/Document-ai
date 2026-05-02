@@ -1,0 +1,17 @@
+{
+  "instance_min_count": 1,
+  "instance_max_count": 5,
+  "schedules": {
+    "timezone": "Asia/Kolkata",
+    "recurring_schedule": [
+      {
+        "start_time": "16:16",
+        "end_time": "16:21",
+        "days_of_week": [1,2,3,4,5],
+        "instance_min_count": 3,
+        "instance_max_count": 5,
+        "initial_min_instance_count": 3
+      }
+    ]
+  }
+}

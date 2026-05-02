@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload Invoice</title>
+</head>
+<body>
+ 
+  <h2>Upload Invoice</h2>
+ 
+  <input type="file" id="fileInput" />
+  <button onclick="upload()">Upload</button>
+ 
+  <pre id="output"></pre>
+ 
+  <script>
+    async function upload() {
+      const file = document.getElementById('fileInput').files[0];
+ 
+      if (!file) {
+        alert("Select file");
+        return;
+      }
+ 
+      const reader = new FileReader();
+ 
+      reader.onload = async function () {
+        const base64 = reader.result.split(',')[1];
+ 
+        const res = await fetch('/odata/v4/document/extractData', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ file: base64 })
+        });
+ 
+        const data = await res.json();
+ 
+        document.getElementById('output').textContent =
+          JSON.stringify(data, null, 2);
+      };
+ 
+      reader.readAsDataURL(file);
+    }
+  </script>
+ 
+</body>
+</html>
